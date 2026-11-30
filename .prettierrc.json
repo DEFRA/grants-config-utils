@@ -1,0 +1,13 @@
+{
+  "overrides": [
+    {
+      "files": ["scripts/update-pr-review-status.js", "scripts/update-pr-review-status.test.js"],
+      "options": {
+        "singleQuote": true,
+        "semi": false,
+        "trailingComma": "none",
+        "printWidth": 120
+      }
+    }
+  ]
+}

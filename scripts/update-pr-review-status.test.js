@@ -24,13 +24,13 @@ describe('run', () => {
   let eventDirectory
 
   beforeEach(async () => {
-    eventDirectory = await mkdtemp(join(tmpdir(), 'grants-config-utils-project-review-'))
+    eventDirectory = await mkdtemp(join(tmpdir(), 'example-repo-project-review-'))
     await writeFile(join(eventDirectory, 'event.json'), JSON.stringify({ pull_request: { number: 42 } }))
     vi.stubEnv('GRANTS_PROJECTS_TOKEN', 'test-token')
     vi.stubEnv('GRANTS_ENABLEMENT_PROJECT_NUMBER', '7')
     vi.stubEnv('GITHUB_EVENT_PATH', join(eventDirectory, 'event.json'))
     vi.stubEnv('GITHUB_EVENT_NAME', 'pull_request_target')
-    vi.stubEnv('GITHUB_REPOSITORY', 'DEFRA/grants-config-utils')
+    vi.stubEnv('GITHUB_REPOSITORY', 'DEFRA/example-repo')
     vi.stubEnv('GITHUB_API_URL', 'https://api.github.com')
   })
 
@@ -154,7 +154,7 @@ describe('run', () => {
 
     const calls = fetch.mock.calls.map(([, { body }]) => JSON.parse(body))
     expect(calls[0].query).toContain('states: [OPEN]')
-    expect(calls[0].variables).toEqual({ owner: 'DEFRA', repo: 'grants-config-utils', cursor: null })
+    expect(calls[0].variables).toEqual({ owner: 'DEFRA', repo: 'example-repo', cursor: null })
     expect(calls[1].variables.cursor).toBe('next-page')
     expect(calls[3].variables.number).toBe(42)
     expect(calls[4].variables).toMatchObject({ itemId: 'item-42', value: { singleSelectOptionId: 'draft-option-id' } })

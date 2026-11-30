@@ -1,4 +1,6 @@
 package-lock.json
 node_modules
 coverage
-scripts
+scripts/*
+!scripts/update-pr-review-status.js
+!scripts/update-pr-review-status.test.js
