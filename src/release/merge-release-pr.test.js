@@ -60,7 +60,7 @@ describe("mergeReleasePR", () => {
     expect(github.rest.git.deleteRef).not.toHaveBeenCalled();
   });
 
-  it("creates both required checks before merging", async () => {
+  it("creates both default required checks before merging", async () => {
     const github = makeGithub({
       getStates: [{ merged: false, mergeable: true }],
     });
@@ -71,6 +71,29 @@ describe("mergeReleasePR", () => {
     expect(github.rest.checks.create.mock.calls.map((c) => c[0].name)).toEqual([
       "validate-changeset-check",
       "Run Pull Request Checks",
+    ]);
+  });
+
+  it("creates custom required checks before merging", async () => {
+    const github = makeGithub({
+      getStates: [{ merged: false, mergeable: true }],
+    });
+
+    await mergeReleasePR({
+      github,
+      context,
+      core,
+      waitFor: noWait,
+      requiredChecks: [
+        "validate-changeset-check / Validate Changeset",
+        "Nested Call / Run Pull Request Checks",
+      ],
+    });
+
+    expect(github.rest.checks.create).toHaveBeenCalledTimes(2);
+    expect(github.rest.checks.create.mock.calls.map((c) => c[0].name)).toEqual([
+      "validate-changeset-check / Validate Changeset",
+      "Nested Call / Run Pull Request Checks",
     ]);
   });
 
