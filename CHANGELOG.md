@@ -1,5 +1,11 @@
 # @defra/grants-config-utils
 
+## 1.8.0
+
+### Minor Changes
+
+- 92f61f1: Allow custom required checks to be used in merge-release-pr
+
 ## 1.7.0
 
 ### Minor Changes
