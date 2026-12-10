@@ -28,6 +28,7 @@ export const mergeReleasePR = async ({
   github,
   context,
   core,
+  requiredChecks = REQUIRED_CHECKS,
   waitFor = sleep,
   maxAttempts = 10,
   dispatch,
@@ -45,7 +46,7 @@ export const mergeReleasePR = async ({
     return;
   }
 
-  await createChecks(github, owner, repo, releasePR);
+  await createChecks(github, owner, repo, releasePR, requiredChecks);
 
   let merged = false;
   let lastError;
@@ -143,8 +144,8 @@ async function attemptMerge(github, owner, repo, pullNumber, core, attempt) {
   }
 }
 
-async function createChecks(github, owner, repo, releasePR) {
-  for (const name of REQUIRED_CHECKS) {
+async function createChecks(github, owner, repo, releasePR, requiredChecks) {
+  for (const name of requiredChecks) {
     await github.rest.checks.create({
       owner,
       repo,
